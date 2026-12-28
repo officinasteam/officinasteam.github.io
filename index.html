@@ -138,6 +138,16 @@ rt{font-size:.55em;line-height:1;color:var(--muted);font-weight:400;font-style:n
 .texto .refs{margin-top:14px}
 .texto .refs summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
 .texto .refs p{font-size:14px;line-height:1.55;text-align:left;hyphens:manual;overflow-wrap:anywhere;margin-top:8px}
+/* títulos de tema na aba Pílulas: títulos iguais; a linha ganha cor quando há texto do site sobre o assunto */
+.pil-t{margin:18px 0 0;padding:0 2px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-bottom:2px solid var(--line)}
+.pil-t:first-child{margin-top:0}
+.pil-t h2{font:600 21px/1.25 var(--display);margin:0}
+.pil-t small{font-size:13px;color:var(--muted)}
+.pil-t a{font-size:14px;font-weight:500;color:var(--accent);text-underline-offset:3px;margin-left:auto}
+.pil-t.cor{border-color:var(--bc)}
+.b-carreira{--bc:#c99a1e;--bt:#7a5a00}
+:root[data-theme="dark"] .b-carreira{--bc:#e8c55a;--bt:#e8c55a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-carreira{--bc:#e8c55a;--bt:#e8c55a}}
 /* blocos de cor da seção Textos: --bc = moldura e fundo; --bt = título */
 .bloco{--bc:#26846c;--bt:var(--bc);border:1.5px solid var(--bc);border:1.5px solid color-mix(in srgb,var(--bc) 55%,var(--line));background:var(--soft);background:color-mix(in srgb,var(--bc) 11%,var(--bg));border-radius:18px;padding:14px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .bloco-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 6px;font-weight:600;font-size:15px;color:var(--bt)}
@@ -2015,19 +2025,35 @@ function renderCultura(){
 
 /* Shorts */
 var sS={grupo:""};
+/* temas das Pílulas que têm texto no site: vêm primeiro, com cor e link. Os outros seguem a ordem do banco. */
+var PIL=[
+ {g:"Influência social e grupos",c:"grupo",u:"#grupo",l:"Por que seguimos o grupo?"},
+ {g:"Resistência, vieses e mudança",c:"resist",u:"#parte-1",l:"Psicologia da resistência"},
+ {g:"Carreira e futuro",c:"carreira",u:"#carreira",l:"Como planejar a carreira"}
+];
 function renderShorts(){
   chips(document.getElementById("chips-shorts"),uniq(SHORTS.map(function(i){return i.grupo;})),sS.grupo,function(v){sS.grupo=v;renderShorts();},"Tudo");
   var ul=document.getElementById("list-shorts");ul.textContent="";
-  SHORTS.forEach(function(it){
-    if(sS.grupo&&it.grupo!==sS.grupo)return;
+  var temas=PIL.map(function(x){return x.g;});
+  SHORTS.forEach(function(it){if(temas.indexOf(it.grupo)<0)temas.push(it.grupo);});
+  temas.forEach(function(g){
+  if(sS.grupo&&g!==sS.grupo)return;
+  var do_g=SHORTS.filter(function(it){return it.grupo===g;});if(!do_g.length)return;
+  var pi=PIL.filter(function(x){return x.g===g;})[0];
+  var tt=el("li","pil-t"+(pi?" cor b-"+pi.c:""));
+  tt.appendChild(el("h2",null,g));tt.appendChild(el("small",null,conta(do_g.length,"vídeo","vídeos")));
+  if(pi){var lk=el("a",null,"Leia: "+pi.l);lk.href=pi.u;tt.appendChild(lk);}
+  ul.appendChild(tt);
+  do_g.forEach(function(it){
     var li=el("li","item");
-    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.grupo));
+    li.appendChild(el("div","date",fmtDate(it.data)));
     var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
     String(it.texto||"").split(/\n\n/).forEach(function(par){if(par){var pp=el("p");comLinks(pp,par);li.appendChild(pp);}});
     if(it.nota)li.appendChild(el("p","note",it.nota));
     var m=el("div","meta");
     [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
     li.appendChild(m);ul.appendChild(li);
+  });
   });
 }
 

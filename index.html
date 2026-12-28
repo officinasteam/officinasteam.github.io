@@ -138,7 +138,7 @@ rt{font-size:.55em;line-height:1;color:var(--muted);font-weight:400;font-style:n
 .texto .refs{margin-top:14px}
 .texto .refs summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
 .texto .refs p{font-size:14px;line-height:1.55;text-align:left;hyphens:manual;overflow-wrap:anywhere;margin-top:8px}
-/* títulos de tema na aba Pílulas: títulos iguais; a linha ganha cor quando há texto do site sobre o assunto */
+/* títulos de tema nas listas: títulos iguais; a linha ganha cor quando há texto do site sobre o assunto */
 .pil-t{margin:18px 0 0;padding:0 2px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-bottom:2px solid var(--line)}
 .pil-t:first-child{margin-top:0}
 .pil-t h2{font:600 21px/1.25 var(--display);margin:0}
@@ -369,7 +369,7 @@ footer a:hover{text-decoration-thickness:2px}
 </section>
 
 <section id="p-cultura" role="tabpanel" aria-labelledby="tab-cultura" hidden>
-  <p class="intro">Frases, filmes, livros, documentários, jogos e reportagens. As entradas mais recentes aparecem primeiro.</p>
+  <p class="intro">Frases, filmes, livros, documentários, jogos e reportagens. Em cada grupo, as mais recentes aparecem primeiro.</p>
   <div class="chips" id="chips-cultura" role="group" aria-label="Filtrar por tipo"></div>
   <ul class="list" id="list-cultura"></ul>
 </section>
@@ -1425,6 +1425,18 @@ function chips(box,values,current,onpick,allLabel,rot){
   });
 }
 
+/* Junta os itens da lista por tema (data-g) e põe um título em cada grupo.
+   ordem: temas na ordem desejada (opcional); os demais seguem a ordem em que aparecem. rot: nome a mostrar. */
+function titulosDeTema(ul,ordem,rot){
+  var lis=[].filter.call(ul.children,function(li){return li.hasAttribute("data-g");});
+  var gs=(ordem||[]).slice();
+  lis.forEach(function(li){var g=li.getAttribute("data-g");if(gs.indexOf(g)<0)gs.push(g);});
+  gs.forEach(function(g){
+    var dele=lis.filter(function(li){return li.getAttribute("data-g")===g;});if(!dele.length)return;
+    var t=el("li","pil-t");t.appendChild(el("h2",null,rot&&rot[g]?rot[g]:g));t.appendChild(el("small",null,dele.length+(dele.length===1?" item":" itens")));
+    ul.appendChild(t);dele.forEach(function(li){ul.appendChild(li);});
+  });
+}
 /* Para todos */
 var sT={tema:"",q:""};
 function renderTodos(){
@@ -1443,8 +1455,10 @@ function renderTodos(){
     var w=el("p","why");w.appendChild(el("b",null,"Por que importa: "));w.appendChild(document.createTextNode(it.p));li.appendChild(w);
     var m=el("div","meta");
     [it.nivel,it.tema,it.f||host(it.u),LANG[it.l]||it.l].forEach(function(t){if(t)m.appendChild(el("span","tag",t));});
+    li.setAttribute("data-g",it.tema);
     li.appendChild(m);ul.appendChild(li);
   });
+  titulosDeTema(ul);
   if(!n)ul.appendChild(el("li","empty","Nada encontrado com esse filtro."));
 }
 document.getElementById("q-todos").addEventListener("input",function(e){sT.q=e.target.value.trim();renderTodos();});
@@ -1492,8 +1506,10 @@ function listaTemas(cfg){
       String(it.d||"").split(/\n\n/).forEach(function(par){if(par){var pp=el("p");comLinks(pp,par);li.appendChild(pp);}});
       var m=el("div","meta");
       [it.tema,it.f||host(it.u),LANG[it.l]||it.l].forEach(function(t){if(t)m.appendChild(el("span","tag",t));});
+      li.setAttribute("data-g",bl(it));
       li.appendChild(m);ul.appendChild(li);
     });
+    titulosDeTema(ul,cfg.blocos);
     if(!n)ul.appendChild(el("li","empty","Nada encontrado com esse filtro."));
   }
   document.getElementById("q-"+cfg.id).addEventListener("input",function(e){st.q=e.target.value.trim();render();});
@@ -1578,7 +1594,7 @@ function textoArtigo(x,recolher){
 var sTx={tema:""};
 function temasDe(x){return Array.isArray(x.tema)?x.tema:[x.tema];}
 /* blocos de cor: cada bloco reúne os textos (pelos ids) e os jogos deles. Texto fora daqui fica sem moldura. */
-var BLOCOS=[
+var SERIES_COR=[
  {c:"grupo",t:"Por que seguimos o grupo?",ids:["grupo"]},
  {c:"tatuagem",t:"Tatuagem: corpo, química e sociedade",ids:["tatuagem-1","tatuagem-2"]},
  {c:"resist",t:"Psicologia da resistência",ids:["parte-1","parte-2"]},
@@ -1586,7 +1602,7 @@ var BLOCOS=[
  {c:"ciencia",t:"Ciência e história",ids:["ciencia","ronin"]},
  {c:"conversa",t:"Estratégias da conversa",ids:["retorica-1","retorica-2","retorica-3"]}
 ];
-function blocoDe(x){return x.id?BLOCOS.filter(function(b){return b.ids.indexOf(x.id)>=0;})[0]:null;}
+function serieCorDe(x){return x.id?SERIES_COR.filter(function(b){return b.ids.indexOf(x.id)>=0;})[0]:null;}
 function conta(n,um,muitos){return n+" "+(n===1?um:muitos);}
 function renderTextos(){
   var box=document.getElementById("list-textos");box.textContent="";
@@ -1596,7 +1612,7 @@ function renderTextos(){
   var abertos={};
   TEXTOS.slice().sort(function(a,b){return (a.ord||99)-(b.ord||99);}).forEach(function(x){
     if(sTx.tema&&temasDe(x).indexOf(sTx.tema)<0)return;
-    var b=blocoDe(x),alvo=box,art=textoArtigo(x,true);
+    var b=serieCorDe(x),alvo=box,art=textoArtigo(x,true);
     if(b){
       if(!abertos[b.c]){
         var sec=el("section","bloco b-"+b.c);sec.setAttribute("aria-label",b.t);
@@ -2013,14 +2029,16 @@ function renderCultura(){
   }).forEach(function(it){
     if(sC.tipo&&it.tipo!==sC.tipo)return;
     var li=el("li","item");
-    li.appendChild(el("div","date",it.tipo==="Frase"?it.autor:fmtDate(it.data)+" · "+it.tipo));
+    li.appendChild(el("div","date",it.tipo==="Frase"?it.autor:fmtDate(it.data)));
     var h=el("h3");if(it.u)h.appendChild(link(it.t,it.u));else h.appendChild(document.createTextNode(it.t));li.appendChild(h);
     String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
     if(it.nota)li.appendChild(el("p","note",it.nota));
     var m=el("div","meta");
     [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(t){if(t)m.appendChild(el("span","tag",String(t)));});
+    li.setAttribute("data-g",it.tipo);
     li.appendChild(m);ul.appendChild(li);
   });
+  titulosDeTema(ul,["Filme","Documentário (série)","Livro","Jogo","Reportagem","Frase"],PLURAL);
 }
 
 /* Shorts */
@@ -2065,7 +2083,7 @@ function renderBemEstar(){
   BEMESTAR.forEach(function(it){
     if(sB.grupo&&it.grupo!==sB.grupo)return;
     var li=el("li","item");
-    li.appendChild(el("div","date",fmtDate(it.data)+" · "+it.grupo));
+    li.appendChild(el("div","date",fmtDate(it.data)));
     var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
     var AV="Conteúdo informativo; não substitui orientação de profissional de saúde.";
     var tx=String(it.texto||""),temAv=tx.indexOf(AV)>-1;
@@ -2076,8 +2094,10 @@ function renderBemEstar(){
     [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
     li.appendChild(m);
     if(temAv&&/^(Serotonina|Saúde da mulher|Ciência e saúde)$/.test(it.grupo))li.appendChild(el("p","aviso",AV));
+    li.setAttribute("data-g",it.grupo);
     ul.appendChild(li);
   });
+  titulosDeTema(ul);
 }
 
 /* PID */
@@ -2088,14 +2108,16 @@ function renderPid(){
   PID.forEach(function(it){
     if(sP.grupo&&it.grupo!==sP.grupo)return;
     var li=el("li","item");
-    li.appendChild(el("div","date",(it.data?fmtDate(it.data)+" · ":"")+it.grupo));
+    if(it.data)li.appendChild(el("div","date",fmtDate(it.data)));
     var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
     String(it.texto||"").split(/\n\n/).forEach(function(par){if(par)li.appendChild(el("p",null,par));});
     if(it.nota)li.appendChild(el("p","note",it.nota));
     var m=el("div","meta");
     [it.ano,it.onde?"Onde: "+it.onde:""].concat(it.tags||[]).forEach(function(x){if(x)m.appendChild(el("span","tag",String(x)));});
+    li.setAttribute("data-g",it.grupo);
     li.appendChild(m);ul.appendChild(li);
   });
+  titulosDeTema(ul);
 }
 
 /* Busca geral */

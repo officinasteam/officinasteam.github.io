@@ -1426,12 +1426,14 @@ function chips(box,values,current,onpick,allLabel,rot){
 }
 
 /* Junta os itens da lista por tema (data-g) e põe um título em cada grupo.
-   ordem: temas na ordem desejada (opcional); os demais seguem a ordem em que aparecem. rot: nome a mostrar. */
-function titulosDeTema(ul,ordem,rot){
+   Os grupos ficam em ordem alfabética, como os botões de filtro; dentro do grupo, a ordem dos itens não muda. rot: nome a mostrar. */
+function ordemAlfabetica(gs,rot){
+  function nome(g){return String(rot&&rot[g]?rot[g]:g);}
+  return gs.slice().sort(function(x,y){return nome(x).localeCompare(nome(y),"pt-BR",{sensitivity:"base"});});
+}
+function titulosDeTema(ul,rot){
   var lis=[].filter.call(ul.children,function(li){return li.hasAttribute("data-g");});
-  var gs=(ordem||[]).slice();
-  lis.forEach(function(li){var g=li.getAttribute("data-g");if(gs.indexOf(g)<0)gs.push(g);});
-  gs.forEach(function(g){
+  ordemAlfabetica(uniq(lis.map(function(li){return li.getAttribute("data-g");})),rot).forEach(function(g){
     var dele=lis.filter(function(li){return li.getAttribute("data-g")===g;});if(!dele.length)return;
     var t=el("li","pil-t");t.appendChild(el("h2",null,rot&&rot[g]?rot[g]:g));t.appendChild(el("small",null,dele.length+(dele.length===1?" item":" itens")));
     ul.appendChild(t);dele.forEach(function(li){ul.appendChild(li);});
@@ -1509,7 +1511,7 @@ function listaTemas(cfg){
       li.setAttribute("data-g",bl(it));
       li.appendChild(m);ul.appendChild(li);
     });
-    titulosDeTema(ul,cfg.blocos);
+    titulosDeTema(ul);
     if(!n)ul.appendChild(el("li","empty","Nada encontrado com esse filtro."));
   }
   document.getElementById("q-"+cfg.id).addEventListener("input",function(e){st.q=e.target.value.trim();render();});
@@ -2038,12 +2040,12 @@ function renderCultura(){
     li.setAttribute("data-g",it.tipo);
     li.appendChild(m);ul.appendChild(li);
   });
-  titulosDeTema(ul,["Filme","Documentário (série)","Livro","Jogo","Reportagem","Frase"],PLURAL);
+  titulosDeTema(ul,PLURAL);
 }
 
 /* Shorts */
 var sS={grupo:""};
-/* temas das Pílulas que têm texto no site: vêm primeiro, com cor e link. Os outros seguem a ordem do banco. */
+/* temas das Pílulas que têm texto no site: ganham linha colorida e link. */
 var PIL=[
  {g:"Influência social e grupos",c:"grupo",u:"#grupo",l:"Por que seguimos o grupo?"},
  {g:"Resistência, vieses e mudança",c:"resist",u:"#parte-1",l:"Psicologia da resistência"},
@@ -2052,9 +2054,7 @@ var PIL=[
 function renderShorts(){
   chips(document.getElementById("chips-shorts"),uniq(SHORTS.map(function(i){return i.grupo;})),sS.grupo,function(v){sS.grupo=v;renderShorts();},"Tudo");
   var ul=document.getElementById("list-shorts");ul.textContent="";
-  var temas=PIL.map(function(x){return x.g;});
-  SHORTS.forEach(function(it){if(temas.indexOf(it.grupo)<0)temas.push(it.grupo);});
-  temas.forEach(function(g){
+  ordemAlfabetica(uniq(SHORTS.map(function(it){return it.grupo;}))).forEach(function(g){
   if(sS.grupo&&g!==sS.grupo)return;
   var do_g=SHORTS.filter(function(it){return it.grupo===g;});if(!do_g.length)return;
   var pi=PIL.filter(function(x){return x.g===g;})[0];

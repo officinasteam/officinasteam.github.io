@@ -138,6 +138,15 @@ rt{font-size:.55em;line-height:1;color:var(--muted);font-weight:400;font-style:n
 .texto .refs{margin-top:14px}
 .texto .refs summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
 .texto .refs p{font-size:14px;line-height:1.55;text-align:left;hyphens:manual;overflow-wrap:anywhere;margin-top:8px}
+/* blocos de cor da seção Textos: --bc = moldura e fundo; --bt = título */
+.bloco{--bc:#26846c;--bt:var(--bc);border:1.5px solid var(--bc);border:1.5px solid color-mix(in srgb,var(--bc) 55%,var(--line));background:var(--soft);background:color-mix(in srgb,var(--bc) 11%,var(--bg));border-radius:18px;padding:14px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.bloco-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 6px;font-weight:600;font-size:15px;color:var(--bt)}
+.bloco-t small{font-weight:400;font-size:13px;color:var(--muted)}
+.bloco .item{margin:0}
+.bloco .serie{color:var(--bt)}
+.b-grupo{--bc:#26846c;--bt:#1d6753}.b-resist{--bc:#ae5224;--bt:#944419}.b-duvida{--bc:#8c4c62;--bt:#7c4055}.b-conversa{--bc:#1c4286}.b-ciencia{--bc:#802626}.b-tatuagem{--bc:#4f4086}
+:root[data-theme="dark"] .b-grupo{--bc:#6fcfa4;--bt:#6fcfa4}:root[data-theme="dark"] .b-resist{--bc:#e59a70;--bt:#e59a70}:root[data-theme="dark"] .b-duvida{--bc:#dc9fb4;--bt:#dc9fb4}:root[data-theme="dark"] .b-conversa{--bc:#93b4f0;--bt:#93b4f0}:root[data-theme="dark"] .b-ciencia{--bc:#ec8f8a;--bt:#ec8f8a}:root[data-theme="dark"] .b-tatuagem{--bc:#b5a6ee;--bt:#b5a6ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-grupo{--bc:#6fcfa4;--bt:#6fcfa4}:root:not([data-theme="light"]) .b-resist{--bc:#e59a70;--bt:#e59a70}:root:not([data-theme="light"]) .b-duvida{--bc:#dc9fb4;--bt:#dc9fb4}:root:not([data-theme="light"]) .b-conversa{--bc:#93b4f0;--bt:#93b4f0}:root:not([data-theme="light"]) .b-ciencia{--bc:#ec8f8a;--bt:#ec8f8a}:root:not([data-theme="light"]) .b-tatuagem{--bc:#b5a6ee;--bt:#b5a6ee}}
 .texto .datafim{color:var(--muted);font-size:14px;margin-top:18px}
 .item p,.texto p,.intro,.empty{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 .texto .datafim,.texto .autoria{text-align:left}
@@ -374,7 +383,7 @@ footer a:hover{text-decoration-thickness:2px}
    CULTURA: data (AAAA-MM-DD), tipo, t título, ano, onde, u link, texto (descrição), nota (opinião do autor, opcional), tags
    DICAS: t título, u link, d descrição (parágrafos separados por linha em branco), tema, f fonte, l idioma
    SEMESTRE: itens {t,u,d,tipo,f}  */
-var SITE={criada:"20/11/2026",atualizado:"27/12/2026"};
+var SITE={criada:"20/11/2026",atualizado:"28/12/2026"};
 
 var TODOS=[
 {t:"Jogo: que viés é esse?",u:"#jogo",d:"Situações do dia a dia para você identificar o conceito da psicologia por trás de cada uma, com alternativas de a) a e) e explicações com os autores. Leia antes: [Por que é tão difícil aceitar que estamos errados?](#parte-1) e [Como conversar quando discordamos?](#parte-2).",p:"Ajuda a reconhecer, em você e nos outros, os mecanismos que dificultam aceitar um erro.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
@@ -1558,15 +1567,39 @@ function textoArtigo(x,recolher){
 }
 var sTx={tema:""};
 function temasDe(x){return Array.isArray(x.tema)?x.tema:[x.tema];}
+/* blocos de cor: cada bloco reúne os textos (pelos ids) e os jogos deles. Texto fora daqui fica sem moldura. */
+var BLOCOS=[
+ {c:"grupo",t:"Por que seguimos o grupo?",ids:["grupo"]},
+ {c:"tatuagem",t:"Tatuagem: corpo, química e sociedade",ids:["tatuagem-1","tatuagem-2"]},
+ {c:"resist",t:"Psicologia da resistência",ids:["parte-1","parte-2"]},
+ {c:"duvida",t:"Por que duvidamos de nós mesmos?",ids:["duvida-1","duvida-2"]},
+ {c:"ciencia",t:"Ciência e história",ids:["ciencia","ronin"]},
+ {c:"conversa",t:"Estratégias da conversa",ids:["retorica-1","retorica-2","retorica-3"]}
+];
+function blocoDe(x){return x.id?BLOCOS.filter(function(b){return b.ids.indexOf(x.id)>=0;})[0]:null;}
+function conta(n,um,muitos){return n+" "+(n===1?um:muitos);}
 function renderTextos(){
   var box=document.getElementById("list-textos");box.textContent="";
   if(!TEXTOS.length){box.appendChild(el("p","empty","Aguarde..."));return;}
   chips(document.getElementById("chips-textos"),uniq([].concat.apply([],TEXTOS.map(temasDe))),sTx.tema,function(v){sTx.tema=v;renderTextos();},"Tudo");
   /* ordem didática (campo "ord"), e não cronológica */
+  var abertos={};
   TEXTOS.slice().sort(function(a,b){return (a.ord||99)-(b.ord||99);}).forEach(function(x){
     if(sTx.tema&&temasDe(x).indexOf(sTx.tema)<0)return;
-    box.appendChild(textoArtigo(x,true));
-    if(x.jogo)[].concat(x.jogo).forEach(function(id){box.appendChild(jogoCard(JOGOS[id]));});
+    var b=blocoDe(x),alvo=box,art=textoArtigo(x,true);
+    if(b){
+      if(!abertos[b.c]){
+        var sec=el("section","bloco b-"+b.c);sec.setAttribute("aria-label",b.t);
+        var tit=el("div","bloco-t",b.t),n=el("small");tit.appendChild(n);sec.appendChild(tit);box.appendChild(sec);
+        abertos[b.c]={sec:sec,n:n,tx:0,jg:0};
+      }
+      var o=abertos[b.c];alvo=o.sec;o.tx++;if(x.jogo)o.jg+=[].concat(x.jogo).length;
+      o.n.textContent=conta(o.tx,"texto","textos")+(o.jg?" · "+conta(o.jg,"jogo","jogos"):"");
+      /* o nome da série já está no topo do bloco */
+      var se=art.querySelector(".serie"),pt=/Parte \d+$/.exec(x.serie||"");if(se)se.textContent=pt?pt[0]:"Texto";
+    }
+    alvo.appendChild(art);
+    if(x.jogo)[].concat(x.jogo).forEach(function(id){alvo.appendChild(jogoCard(JOGOS[id]));});
   });
 }
 /* Jogo: que viés é esse? (o[0] é a resposta correta; as alternativas são embaralhadas) */

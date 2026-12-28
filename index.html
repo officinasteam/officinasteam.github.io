@@ -138,16 +138,19 @@ rt{font-size:.55em;line-height:1;color:var(--muted);font-weight:400;font-style:n
 .texto .refs{margin-top:14px}
 .texto .refs summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
 .texto .refs p{font-size:14px;line-height:1.55;text-align:left;hyphens:manual;overflow-wrap:anywhere;margin-top:8px}
-/* títulos de tema nas listas: títulos iguais; a linha ganha cor quando há texto do site sobre o assunto */
+/* títulos de tema nas listas: a mesma cor marca a linha do tema e o título dos itens */
 .pil-t{margin:18px 0 0;padding:0 2px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;border-bottom:2px solid var(--line)}
 .pil-t:first-child{margin-top:0}
 .pil-t h2{font:600 21px/1.25 var(--display);margin:0}
 .pil-t small{font-size:13px;color:var(--muted)}
 .pil-t a{font-size:14px;font-weight:500;color:var(--accent);text-underline-offset:3px;margin-left:auto}
-.pil-t.cor{border-color:var(--bc)}
-.b-carreira{--bc:#c99a1e;--bt:#7a5a00}
-:root[data-theme="dark"] .b-carreira{--bc:#e8c55a;--bt:#e8c55a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-carreira{--bc:#e8c55a;--bt:#e8c55a}}
+.pil-t{border-color:var(--lc,var(--line))}
+.item[class*="lc-"] h3 a{text-decoration:underline;text-decoration-color:var(--lc);text-decoration-thickness:2px;text-underline-offset:5px}
+.item[class*="lc-"] h3 a:hover{text-decoration-thickness:3px}
+/* cores dos temas (livro de combinações de Sanzo Wada; verde e siena são os das séries de vídeo) */
+.lc-oliva{--lc:#819238}.lc-amarelo{--lc:#bc892b}.lc-coral{--lc:#c55347}.lc-aco{--lc:#547076}.lc-verde{--lc:#26846c}.lc-lilas{--lc:#a36aa5}.lc-siena{--lc:#ae5224}.lc-azul{--lc:#5a82b3}.lc-turquesa{--lc:#00978d}
+:root[data-theme="dark"] .lc-oliva{--lc:#afd472}:root[data-theme="dark"] .lc-amarelo{--lc:#e2b540}:root[data-theme="dark"] .lc-coral{--lc:#f58e84}:root[data-theme="dark"] .lc-aco{--lc:#a5c8d1}:root[data-theme="dark"] .lc-verde{--lc:#6fcfa4}:root[data-theme="dark"] .lc-lilas{--lc:#b984af}:root[data-theme="dark"] .lc-siena{--lc:#e59a70}:root[data-theme="dark"] .lc-azul{--lc:#97acc8}:root[data-theme="dark"] .lc-turquesa{--lc:#62c6bf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lc-oliva{--lc:#afd472}:root:not([data-theme="light"]) .lc-amarelo{--lc:#e2b540}:root:not([data-theme="light"]) .lc-coral{--lc:#f58e84}:root:not([data-theme="light"]) .lc-aco{--lc:#a5c8d1}:root:not([data-theme="light"]) .lc-verde{--lc:#6fcfa4}:root:not([data-theme="light"]) .lc-lilas{--lc:#b984af}:root:not([data-theme="light"]) .lc-siena{--lc:#e59a70}:root:not([data-theme="light"]) .lc-azul{--lc:#97acc8}:root:not([data-theme="light"]) .lc-turquesa{--lc:#62c6bf}}
 /* blocos de cor da seção Textos: --bc = moldura e fundo; --bt = título */
 .bloco{--bc:#26846c;--bt:var(--bc);border:1.5px solid var(--bc);border:1.5px solid color-mix(in srgb,var(--bc) 55%,var(--line));background:var(--soft);background:color-mix(in srgb,var(--bc) 11%,var(--bg));border-radius:18px;padding:14px 12px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .bloco-t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;align-items:baseline;padding:0 6px;font-weight:600;font-size:15px;color:var(--bt)}
@@ -1431,12 +1434,23 @@ function ordemAlfabetica(gs,rot){
   function nome(g){return String(rot&&rot[g]?rot[g]:g);}
   return gs.slice().sort(function(x,y){return nome(x).localeCompare(nome(y),"pt-BR",{sensitivity:"base"});});
 }
+/* cor de cada tema; um tema novo, fora desta lista, fica verde */
+var COR_TEMA={
+ "Biocarvão, solo e agropecuária":"oliva","Energia e sustentabilidade":"coral","Ferramentas, dados e livros":"azul","Materiais, engenharia e tecnologia":"aco","Profissão e mercado":"amarelo",
+ "Alimentação e cérebro":"oliva","Ciência e saúde":"azul","Práticas e tradições":"siena","Saúde da mulher":"lilas","Saúde mental":"turquesa","Sentido e propósito":"amarelo","Serotonina":"coral",
+ "Documentário (série)":"azul","Filme":"coral","Frase":"amarelo","Jogo":"verde","Livro":"siena","Reportagem":"aco",
+ "Água, solo e agricultura":"turquesa","Biocarvão e clima":"oliva","Divulgação científica":"azul","História da ciência":"siena","Jogos":"verde",
+ "Ciências Agrárias":"oliva","Ciências Biológicas":"turquesa","Ciências Exatas e da Terra":"azul","Ciências Humanas e Linguagens":"lilas","Engenharias":"aco","Formação geral":"amarelo",
+ "Artigos e leituras":"azul","Carreira e pós-graduação":"amarelo","Pesquisa e ética":"turquesa",
+ "Agricultura e ergonomia":"oliva","Carreira e futuro":"amarelo","Energia":"coral","Engenharia e segurança":"aco","Influência social e grupos":"verde","Próteses e exoesqueletos":"lilas","Resistência, vieses e mudança":"siena","Superação e ciência":"azul","Tecnologia e futuro":"turquesa"
+};
+function corDoTema(g){return " lc-"+(COR_TEMA[g]||"verde");}
 function titulosDeTema(ul,rot){
   var lis=[].filter.call(ul.children,function(li){return li.hasAttribute("data-g");});
   ordemAlfabetica(uniq(lis.map(function(li){return li.getAttribute("data-g");})),rot).forEach(function(g){
     var dele=lis.filter(function(li){return li.getAttribute("data-g")===g;});if(!dele.length)return;
-    var t=el("li","pil-t");t.appendChild(el("h2",null,rot&&rot[g]?rot[g]:g));t.appendChild(el("small",null,dele.length+(dele.length===1?" item":" itens")));
-    ul.appendChild(t);dele.forEach(function(li){ul.appendChild(li);});
+    var t=el("li","pil-t"+corDoTema(g));t.appendChild(el("h2",null,rot&&rot[g]?rot[g]:g));t.appendChild(el("small",null,dele.length+(dele.length===1?" item":" itens")));
+    ul.appendChild(t);dele.forEach(function(li){li.className+=corDoTema(g);ul.appendChild(li);});
   });
 }
 /* Para todos */
@@ -2045,11 +2059,11 @@ function renderCultura(){
 
 /* Shorts */
 var sS={grupo:""};
-/* temas das Pílulas que têm texto no site: ganham linha colorida e link. */
+/* temas das Pílulas que têm texto no site: ganham um link. */
 var PIL=[
- {g:"Influência social e grupos",c:"grupo",u:"#grupo",l:"Por que seguimos o grupo?"},
- {g:"Resistência, vieses e mudança",c:"resist",u:"#parte-1",l:"Psicologia da resistência"},
- {g:"Carreira e futuro",c:"carreira",u:"#carreira",l:"Como planejar a carreira"}
+ {g:"Influência social e grupos",u:"#grupo",l:"Por que seguimos o grupo?"},
+ {g:"Resistência, vieses e mudança",u:"#parte-1",l:"Psicologia da resistência"},
+ {g:"Carreira e futuro",u:"#carreira",l:"Como planejar a carreira"}
 ];
 function renderShorts(){
   chips(document.getElementById("chips-shorts"),uniq(SHORTS.map(function(i){return i.grupo;})),sS.grupo,function(v){sS.grupo=v;renderShorts();},"Tudo");
@@ -2058,12 +2072,12 @@ function renderShorts(){
   if(sS.grupo&&g!==sS.grupo)return;
   var do_g=SHORTS.filter(function(it){return it.grupo===g;});if(!do_g.length)return;
   var pi=PIL.filter(function(x){return x.g===g;})[0];
-  var tt=el("li","pil-t"+(pi?" cor b-"+pi.c:""));
+  var tt=el("li","pil-t"+corDoTema(g));
   tt.appendChild(el("h2",null,g));tt.appendChild(el("small",null,conta(do_g.length,"vídeo","vídeos")));
   if(pi){var lk=el("a",null,"Leia: "+pi.l);lk.href=pi.u;tt.appendChild(lk);}
   ul.appendChild(tt);
   do_g.forEach(function(it){
-    var li=el("li","item");
+    var li=el("li","item"+corDoTema(g));
     li.appendChild(el("div","date",fmtDate(it.data)));
     var h=el("h3");h.appendChild(link(it.t,it.u));li.appendChild(h);
     String(it.texto||"").split(/\n\n/).forEach(function(par){if(par){var pp=el("p");comLinks(pp,par);li.appendChild(pp);}});

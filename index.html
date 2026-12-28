@@ -135,6 +135,9 @@ rt{font-size:.55em;line-height:1;color:var(--muted);font-weight:400;font-style:n
 .jg-area .res.no{color:var(--bad)}
 .jg-area .res.neu{color:var(--muted)}
 .texto p.recuo{margin:4px 0 0 20px}
+.texto .refs{margin-top:14px}
+.texto .refs summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--accent)}
+.texto .refs p{font-size:14px;line-height:1.55;text-align:left;hyphens:manual;overflow-wrap:anywhere;margin-top:8px}
 .texto .datafim{color:var(--muted);font-size:14px;margin-top:18px}
 .item p,.texto p,.intro,.empty{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 .texto .datafim,.texto .autoria{text-align:left}
@@ -371,7 +374,7 @@ footer a:hover{text-decoration-thickness:2px}
    CULTURA: data (AAAA-MM-DD), tipo, t título, ano, onde, u link, texto (descrição), nota (opinião do autor, opcional), tags
    DICAS: t título, u link, d descrição (parágrafos separados por linha em branco), tema, f fonte, l idioma
    SEMESTRE: itens {t,u,d,tipo,f}  */
-var SITE={criada:"20/11/2026",atualizado:"24/12/2026"};
+var SITE={criada:"20/11/2026",atualizado:"27/12/2026"};
 
 var TODOS=[
 {t:"Jogo: que viés é esse?",u:"#jogo",d:"Situações do dia a dia para você identificar o conceito da psicologia por trás de cada uma, com alternativas de a) a e) e explicações com os autores. Leia antes: [Por que é tão difícil aceitar que estamos errados?](#parte-1) e [Como conversar quando discordamos?](#parte-2).",p:"Ajuda a reconhecer, em você e nos outros, os mecanismos que dificultam aceitar um erro.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
@@ -381,6 +384,7 @@ var TODOS=[
 {t:"Jogo: conversa difícil",u:"#jogo-conversa",d:"Converse com uma colega que resiste a mudar um hábito de estudo e veja como cada resposta sua aumenta ou diminui a receptividade dela. Leia antes: [Como conversar quando discordamos?](#parte-2).",p:"Mostra, em uma simulação, como perguntas, escuta e respeito à autonomia reduzem a resistência.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: que estratégia é essa?",u:"#jogo-estrategia",d:"Truques de Schopenhauer, erros de raciocínio e princípios de persuasão: identifique a estratégia por trás de cada situação. Leia antes: [A arte de ter razão](#retorica-1), [Erros de raciocínio comuns](#retorica-2) e [Persuasão: os princípios de Cialdini](#retorica-3).",p:"Ajuda a perceber, em conversas e anúncios, quando um argumento ou uma influência está agindo.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Jogo: detetive de conceitos",u:"#jogo-detetive",d:"Pistas aparecem uma a uma, e você descobre o conceito ou o experimento de psicologia por trás delas. Leia antes: [Por que seguimos o grupo?](#grupo) e [Por que é tão difícil aceitar que estamos errados?](#parte-1).",p:"Ajuda a reconhecer, com poucas pistas, conceitos clássicos sobre grupo, resistência e mudança.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
+{t:"Jogo: o projeto parado",u:"#jogo-projeto",d:"Ajude uma aluna de pós a enviar um resumo em cinco dias. Cada escolha mexe com o trabalho e com o alívio do momento, e há mais de um final. Leia antes: [Por que me sinto uma fraude?](#duvida-1) e [Por que adiamos o que mais importa?](#duvida-2).",p:"Mostra, na prática, por que adiar alivia agora e o que ajuda a dar o primeiro passo.",tema:"Jogos",nivel:"Para jogar",l:"pt",f:"Officina STEAM"},
 {t:"Pioneiras da Ciência: Da Antiguidade à Neurociência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLWNHV4fKQPDfr3CwCsnJ4S",d:"Uma seleção de vídeos curtos e inspiradores sobre mulheres pioneiras que quebraram barreiras na ciência, na engenharia e na exploração espacial. Da Antiguidade às descobertas contemporâneas na neurociência, conheça as trajetórias de figuras históricas e pesquisadoras que abriram caminhos na Química, Geologia, Engenharia Química, Astronomia e Ciências do Cérebro, incluindo destaques fundamentais da ciência brasileira. Playlist com 8 vídeos.",p:"Mostra que a ciência também foi construída por mulheres, inclusive no Brasil.",tema:"Divulgação científica",nivel:"Para começar",l:"pt",f:"YouTube"},
 {t:"Biologia Quântica, Cérebro e Consciência",u:"https://www.youtube.com/playlist?list=PLez3LOJfq_QLuD5HUL7m19GbKLTjRu_Rs",d:"A física quântica pode explicar os segredos da vida? Playlist que reúne palestras e relatos nas fronteiras da Biologia Quântica e da Neurociência. De um lado, o físico Jim Al-Khalili (no TED e no Big Think) mostra como efeitos subatômicos influenciam processos biológicos e a medicina; de outro, o neurocirurgião Dr. Eben Alexander compartilha uma perspectiva provocadora sobre a mente e a consciência além dos limites físicos tradicionais do cérebro. Vale ver a segunda perspectiva com espírito crítico: a ideia de uma consciência independente do cérebro não é consenso na neurociência.",p:"Separa o que a ciência já mostra sobre a quântica na vida do que ainda é especulação sobre a consciência.",tema:"Divulgação científica",nivel:"Intermediário",l:"en",f:"YouTube"},
 {t:"All Documentaries of Jim Al-Khalili",u:"https://www.youtube.com/playlist?list=PLmaqaZoEaBONdWb3BuJPHy189Us_wq1d6",d:"Coletânea com mais de 30 documentários da BBC, palestras na Royal Institution e debates científicos conduzidos pelo físico teórico Jim Al-Khalili, em cinco eixos. Física quântica e estrutura da matéria: a história do átomo (Atom), o embate entre Einstein e Bohr e o entrelaçamento quântico. Termodinâmica, energia e cosmologia: Order and Disorder, Light and Dark, Gravity and Me e a física das viagens no tempo. Biologia quântica: Quantum Life. História da ciência e legado árabe: Science & Islam, Al-Khwarizmi e o legado de Alan Turing. Fronteiras do futuro e sociedade: conversas com Brian Cox e Richard Dawkins e debates sobre inteligência artificial, astrobiologia e diversidade na ciência.",p:"Percorre a física moderna e a história da ciência com um divulgador de referência.",tema:"Divulgação científica",nivel:"Para começar",l:"en",f:"YouTube"},
@@ -774,7 +778,7 @@ var TEXTOS=[{
   },
   {
    "h": "Um caso de cautela.",
-   "p": "O experimento da Prisão de Stanford (Philip Zimbardo, 1971), em que estudantes representaram guardas e prisioneiros, é um dos mais famosos e também dos mais criticados. Em 2019, Thibault Le Texier analisou os arquivos do estudo e concluiu que os “guardas” receberam orientações sobre como agir, o que enfraquece a ideia de que o comportamento surgiu espontaneamente. É uma lembrança de que um experimento muito citado não é necessariamente um resultado sólido."
+   "p": "O experimento da Prisão de Stanford (Philip Zimbardo, 1971), em que estudantes representaram guardas e prisioneiros, é um dos mais famosos e também dos mais criticados. Em 2019, Thibault Le Texier analisou os arquivos do estudo e concluiu que os “guardas” receberam orientações sobre como agir, o que enfraquece a ideia de que o comportamento surgiu espontaneamente. Zimbardo contestou essas críticas. É uma lembrança de que um experimento muito citado não é necessariamente um resultado sólido."
   },
   {
    "h": "O que levar daqui.",
@@ -782,7 +786,7 @@ var TEXTOS=[{
   },
   {
    "h": "Para ir além.",
-   "p": "Termos para pesquisar, com os autores mais associados a eles:\n• conformidade (*conformity*): Solomon Asch, 1951 e 1956; Rod Bond e Peter Smith, 1996\n• efeito Köhler: Otto Köhler, anos 1920\n• folga social (*social loafing*): Max Ringelmann, 1913; Bibb Latané, Kipling Williams e Stephen Harkins, 1979\n• efeito espectador e difusão de responsabilidade: John Darley e Bibb Latané, 1968; Rachel Manning, Mark Levine e Alan Collins, 2007\n• obediência à autoridade: Stanley Milgram, 1963\n• experimento da Prisão de Stanford: Philip Zimbardo, 1971; Thibault Le Texier, 2019"
+   "p": "Termos para pesquisar, com os autores mais associados a eles:\n• conformidade (*conformity*): Solomon Asch, 1951 e 1956; Rod Bond e Peter Smith, 1996\n• efeito Köhler: Otto Köhler, anos 1920\n• folga social (*social loafing*): Max Ringelmann, 1913; Bibb Latané, Kipling Williams e Stephen Harkins, 1979\n• efeito espectador e difusão de responsabilidade: John Darley e Bibb Latané, 1968; Rachel Manning, Mark Levine e Alan Collins, 2007; Peter Fischer e colaboradores, 2011\n• obediência à autoridade: Stanley Milgram, 1963\n• experimento da Prisão de Stanford: Philip Zimbardo, 1971; Thibault Le Texier, 2019"
   }
  ]
 },
@@ -973,6 +977,107 @@ var TEXTOS=[{
   }
  ]
 },{
+ "t": "Por que me sinto uma fraude?",
+ "serie": "Por que duvidamos de nós mesmos? · Parte 1",
+ "tema": "Psicologia",
+ "ord": 7.1,
+ "id": "duvida-1",
+ "data": "2026-12-27",
+ "fim": true,
+ "pub": "2026-12-27",
+ "partes": [
+  {
+   "p": "O trabalho ficou bom, os elogios vieram, e mesmo assim uma voz insiste: foi sorte, logo vão descobrir. Se você já pensou isso, tem muita companhia. Em [Por que é tão difícil aceitar que estamos errados?](#parte-1), vimos o que acontece quando confiamos demais no que pensamos. Aqui, o caminho é o oposto: o que acontece quando confiamos de menos."
+  },
+  {
+   "h": "Quando o acerto parece sorte.",
+   "p": "Em 1978, as psicólogas Pauline Clance e Suzanne Imes estudaram mulheres com ótimos resultados que não acreditavam na própria capacidade, e chamaram essa sensação de fenômeno do impostor (*impostor phenomenon*). Quem passa por ela faz uma conta injusta: o sucesso vai para a coluna da sorte ou da ajuda alheia, e o tropeço vira prova de incompetência. O nome popular é “síndrome do impostor”, mas ela não consta como transtorno nos principais manuais de diagnóstico. É uma experiência, não uma doença."
+  },
+  {
+   "h": "Quantas pessoas sentem isso?",
+   "p": "Depende de como se pergunta. Uma revisão de 2020, liderada por Dena Bravata, reuniu 62 estudos, com mais de 14 mil participantes, e encontrou frequências de 9% a 82%, conforme o questionário e o ponto de corte usados. Também não é uma experiência só de mulheres: em 17 das 33 comparações entre os sexos, não apareceu diferença. Por isso, vale desconfiar de frases como “70% das pessoas têm síndrome do impostor”."
+  },
+  {
+   "h": "Quem estuda mais duvida mais?",
+   "p": "A resposta mais honesta é: em parte. Em 1981, a tese de Joan Harvey encontrou a sensação com mais frequência entre universitários de alto desempenho do que entre colegas das mesmas áreas. Mas os novatos da pós-graduação se mostraram mais vulneráveis do que os veteranos. Talvez pese menos o quanto se estuda e mais o fato de estar em um lugar novo, cercado de gente experiente.\nUma imagem ajuda: se o conhecimento é uma ilha, quanto mais ela cresce, maior fica a praia, o contato com o que ainda não sabemos. É uma metáfora, não uma medida, mas muita gente que estuda se reconhece nela."
+  },
+  {
+   "h": "Não é o contrário do efeito Dunning-Kruger.",
+   "p": "É tentador dizer que quem sabe pouco se acha demais e quem sabe muito se acha de menos. A simetria é bonita, mas são pesquisas diferentes, com perguntas diferentes. O que elas têm em comum é mais modesto: avaliar a si mesmo é difícil. Em um estudo de Stephen Gadsby e Jakob Hohwy (2024), com estudantes de pós-graduação que resolveram problemas de raciocínio, quem tinha mais sentimento de impostor julgou o próprio desempenho de forma mais negativa."
+  },
+  {
+   "h": "E quando o problema não está na pessoa?",
+   "p": "Em 2021, Ruchika Tulshyan e Jodi-Ann Burey fizeram uma crítica importante: em vez de consertar indivíduos, seria preciso mudar o ambiente. Quem é interrompido, ignorado ou tratado como exceção pode duvidar de si por um motivo bem concreto. Antes de perguntar “o que há de errado comigo?”, vale perguntar também “como este lugar me trata?”."
+  },
+  {
+   "h": "Quando procurar ajuda.",
+   "p": "Dúvida de vez em quando faz parte de aprender. Mas a sensação de impostor aparece, em vários estudos, junto com ansiedade, depressão e baixa autoestima. Se ela pesa todos os dias ou atrapalha o sono, o estudo ou o trabalho, converse com um psicólogo ou com o serviço de apoio da sua universidade. Em um momento de crise, o CVV atende pelo telefone 188, 24 horas por dia."
+  },
+  {
+   "h": "O que levar daqui.",
+   "p": "Duvidar de si não prova que você sabe pouco, assim como ter certeza não prova que sabe muito. A dúvida é útil quando nos faz conferir, perguntar e aprender. Mas, às vezes, ela faz a gente parar. É o assunto da [Parte 2](#duvida-2), “Por que adiamos o que mais importa?”."
+  },
+  {
+   "h": "Para ir além.",
+   "p": "Termos para pesquisar, com os autores mais associados a eles:\n• fenômeno do impostor (*impostor phenomenon*): Pauline Clance e Suzanne Imes, 1978; Dena Bravata e colegas, 2020\n• autoavaliação de desempenho (*performance self-evaluation*): Stephen Gadsby e Jakob Hohwy, 2024\n• efeito Dunning-Kruger (*Dunning–Kruger effect*): Justin Kruger e David Dunning, 1999\n• crítica ao conceito no ambiente de trabalho: Ruchika Tulshyan e Jodi-Ann Burey, 2021"
+  },
+  {
+   "h": "Referências",
+   "p": "• BRAVATA, D. M. et al. Prevalence, predictors, and treatment of impostor syndrome: a systematic review. *Journal of General Internal Medicine*, v. 35, n. 4, p. 1252-1275, 2020. [doi.org/10.1007/s11606-019-05364-1](https://doi.org/10.1007/s11606-019-05364-1)\n• CLANCE, P. R.; IMES, S. A. The imposter phenomenon in high achieving women: dynamics and therapeutic intervention. *Psychotherapy: Theory, Research & Practice*, v. 15, n. 3, p. 241-247, 1978.\n• GADSBY, S.; HOHWY, J. Negative performance evaluation in the imposter phenomenon. *Current Psychology*, v. 43, n. 10, p. 9300-9308, 2024. [doi.org/10.1007/s12144-023-05030-0](https://doi.org/10.1007/s12144-023-05030-0)\n• HARVEY, J. C. *The impostor phenomenon and achievement: a failure to internalize success*. Tese (Doutorado), Temple University, 1981.\n• KRUGER, J.; DUNNING, D. Unskilled and unaware of it: how difficulties in recognizing one's own incompetence lead to inflated self-assessments. *Journal of Personality and Social Psychology*, v. 77, n. 6, p. 1121-1134, 1999.\n• TULSHYAN, R.; BUREY, J.-A. Stop telling women they have imposter syndrome. *Harvard Business Review*, 11 fev. 2021. [hbr.org](https://hbr.org/2021/02/stop-telling-women-they-have-imposter-syndrome)",
+   "recolhe": true
+  }
+ ]
+},
+{
+ "t": "Por que adiamos o que mais importa?",
+ "serie": "Por que duvidamos de nós mesmos? · Parte 2",
+ "tema": "Psicologia",
+ "ord": 7.2,
+ "id": "duvida-2",
+ "jogo": "jogo-projeto",
+ "data": "2026-12-27",
+ "fim": true,
+ "pub": "2026-12-27",
+ "partes": [
+  {
+   "p": "Você responde mensagens, arruma a mesa, organiza a planilha. No fim do dia, o projeto importante continua parado. Parece preguiça, mas pode ser outra coisa. Na [Parte 1](#duvida-1), “Por que me sinto uma fraude?”, vimos como a dúvida sobre a própria capacidade aparece até em quem vai bem. Aqui, vemos como ela pode nos fazer adiar, e o que ajuda a começar."
+  },
+  {
+   "h": "Adiar nem sempre é preguiça.",
+   "p": "Para o pesquisador Piers Steel, procrastinar é atrasar por vontade própria algo que se pretendia fazer, mesmo esperando sair perdendo. Por que faríamos isso? Em 2013, Fuschia Sirois e Timothy Pychyl propuseram que boa parte da explicação está na tentativa de melhorar o humor no curto prazo. A tarefa incomoda, adiar alivia, e a conta fica para depois. O que mais importa costuma ser também o que mais expõe: mostrar um trabalho, mudar de área, começar um projeto."
+  },
+  {
+   "h": "A ilusão do dia produtivo.",
+   "p": "As tarefas pequenas têm uma vantagem: terminam logo, e dão a sensação de dever cumprido. O passo importante demora a dar retorno. Até se preparar pode virar uma forma de adiar: mais um curso, mais um livro, mais uma revisão. Uma pergunta ajuda a separar as duas coisas: isto me aproxima do que preciso fazer ou só me poupa de começar?"
+  },
+  {
+   "h": "A culpa é do perfeccionismo?",
+   "p": "Depende do tipo. Uma análise de Sirois, Danielle Molnar e Jameson Hirsch (2017) separou dois. A preocupação com falhas e com o julgamento dos outros apareceu ligada a mais procrastinação. Já buscar padrões altos apareceu ligado a menos. As duas relações são modestas e mostram associação, não causa. O problema parece estar menos em querer fazer bem e mais no medo de ser julgado."
+  },
+  {
+   "h": "O que ajuda a começar.",
+   "p": "Quatro atitudes que combinam essas ideias:\n• diminuir o passo: trocar “escrever o projeto” por “abrir o arquivo e escrever por dez minutos”;\n• decidir antes quando e onde, com planos do tipo “se, então” (*implementation intentions*): “se eu terminar o café, então abro o arquivo”;\n• perdoar o adiamento de ontem, em vez de transformar o tropeço em sentença;\n• anotar o que você fez, e não só o que faltou.\nA primeira e a última são conselhos práticos. As outras duas já foram estudadas. Peter Gollwitzer e Paschal Sheeran (2006) reuniram 94 testes de planos “se, então” e encontraram, em média, um efeito de médio a grande no alcance das metas, maior quando a meta importa de verdade para a pessoa. E um estudo de Michael Wohl, Pychyl e Shannon Bennett (2010) acompanhou 119 calouros em duas provas: os que se perdoaram por ter adiado o estudo tenderam a adiar menos na prova seguinte. Foi um estudo pequeno, com uma só turma."
+  },
+  {
+   "h": "Quando não é só adiar.",
+   "p": "Adiar faz parte da vida de quase todo mundo. Se isso vem com sofrimento, ou se prejudica os estudos e o trabalho por muito tempo, vale procurar ajuda, como indicamos na [Parte 1](#duvida-1)."
+  },
+  {
+   "h": "O que levar daqui.",
+   "p": "A confiança nem sempre vem antes. Muitas vezes, ela aparece depois do primeiro passo. Para ver como os outros também pesam nas nossas escolhas, leia [Por que seguimos o grupo?](#grupo). Para testar essas ideias em uma semana de trabalho, jogue o [jogo “O projeto parado”](#jogo-projeto), logo abaixo."
+  },
+  {
+   "h": "Para ir além.",
+   "p": "Termos para pesquisar, com os autores mais associados a eles:\n• procrastinação (*procrastination*): Piers Steel, 2007\n• regulação do humor no curto prazo (*short-term mood regulation*): Fuschia Sirois e Timothy Pychyl, 2013\n• perfeccionismo multidimensional (*multidimensional perfectionism*): Fuschia Sirois, Danielle Molnar e Jameson Hirsch, 2017\n• intenções de implementação (*implementation intentions*): Peter Gollwitzer, 1999; Peter Gollwitzer e Paschal Sheeran, 2006\n• autoperdão (*self-forgiveness*): Michael Wohl, Timothy Pychyl e Shannon Bennett, 2010"
+  },
+  {
+   "h": "Referências",
+   "p": "• GOLLWITZER, P. M.; SHEERAN, P. Implementation intentions and goal achievement: a meta-analysis of effects and processes. *Advances in Experimental Social Psychology*, v. 38, p. 69-119, 2006. [doi.org/10.1016/S0065-2601(06)38002-1](https://doi.org/10.1016/S0065-2601%2806%2938002-1)\n• SIROIS, F. M.; MOLNAR, D. S.; HIRSCH, J. K. A meta-analytic and conceptual update on the associations between procrastination and multidimensional perfectionism. *European Journal of Personality*, v. 31, n. 2, p. 137-159, 2017. [doi.org/10.1002/per.2098](https://doi.org/10.1002/per.2098)\n• SIROIS, F.; PYCHYL, T. Procrastination and the priority of short-term mood regulation: consequences for future self. *Social and Personality Psychology Compass*, v. 7, n. 2, p. 115-127, 2013. [doi.org/10.1111/spc3.12011](https://doi.org/10.1111/spc3.12011)\n• STEEL, P. The nature of procrastination: a meta-analytic and theoretical review of quintessential self-regulatory failure. *Psychological Bulletin*, v. 133, n. 1, p. 65-94, 2007.\n• WOHL, M. J. A.; PYCHYL, T. A.; BENNETT, S. H. I forgive myself, now I can study: how self-forgiveness for procrastinating can reduce future procrastination. *Personality and Individual Differences*, v. 48, n. 7, p. 803-808, 2010. [doi.org/10.1016/j.paid.2010.01.029](https://doi.org/10.1016/j.paid.2010.01.029)",
+   "recolhe": true
+  }
+ ]
+},
+{
  "t": "Por que STEAM, e o que cabe em cada letra?",
  "tema": "STEAM",
  "ord": 1,
@@ -1434,6 +1539,7 @@ function textoArtigo(x,recolher){
   var corpo=recolher?el("div","corpo"):art;
   x.partes.forEach(function(pt){
     var p=el("p");
+    if(pt.recolhe){var dt=el("details","refs");dt.appendChild(el("summary",null,pt.h));rich(p,pt.p);dt.appendChild(p);corpo.appendChild(dt);return;}
     if(pt.h){corpo.appendChild(el("div","sec",pt.h));p.className="recuo";}
     rich(p,pt.p);corpo.appendChild(p);
   });
@@ -1651,6 +1757,118 @@ function jogarDetetive(area){
   }
   caso();
 }
+/* ===== JOGO 4: O PROJETO PARADO ===== */
+/* r = resumo, a = alívio, k: ok | no | neu (alivia agora, mas adia) */
+var PP_D1={s:"A orientadora escreveu: “Sua apresentação ficou ótima. Mande o resumo para o congresso até sexta.” Lia pensa: “Foi sorte. Logo vão descobrir que eu não sei tanto assim.” Como ela responde a esse pensamento?",o:[
+ {t:"“Foi sorte mesmo. Melhor estudar mais um pouco antes de escrever.”",r:0,a:15,k:"neu",f:"Lia abre três artigos novos. O arquivo do resumo nem foi criado.",fb:"O sucesso foi para a conta da sorte, como no fenômeno do impostor descrito por Clance e Imes (1978). Estudar parece produtivo, mas aqui serviu para não começar."},
+ {t:"“Eu preparei aquela apresentação por duas semanas. Vou anotar o que deu certo.”",r:10,a:10,k:"ok",f:"A lista vira o primeiro rascunho de tópicos do resumo.",fb:"Em vez de discutir com a sensação, ela olhou para o que fez. Anotar o que deu certo, e não só o que faltou, é um conselho prático do texto. A dúvida não some, mas deixa de decidir sozinha."},
+ {t:"“Quem é bom de verdade não tem dúvida. Preciso ter certeza antes.”",r:0,a:-15,k:"no",f:"A certeza não vem. Lia fecha o computador.",fb:"Ter certeza não prova que alguém sabe muito, assim como duvidar não prova que sabe pouco. Esperar a dúvida acabar é uma condição que talvez nunca se cumpra."}
+]};
+var PP_D2={s:"Lia senta para trabalhar. A mesa está bagunçada, há mensagens para responder e a página do resumo está quase vazia. O que ela faz?",o:[
+ {t:"Arruma a mesa e responde às mensagens. Depois disso, começa.",r:0,a:20,k:"neu",f:"A mesa ficou linda. Já é noite.",fb:"É a ilusão do dia produtivo: tarefas pequenas terminam logo e dão a sensação de dever cumprido. Vale a pergunta do texto: isto me aproxima do que preciso fazer ou só me poupa de começar?"},
+ {t:"Abre o arquivo e escreve por dez minutos, mesmo que saia ruim.",r:25,a:5,k:"ok",f:"Saíram quatro frases tortas. E agora a página não está mais vazia.",fb:"O passo ficou pequeno o bastante para caber no dia. É um conselho prático, não uma regra testada com esse número exato: dez minutos são um exemplo."},
+ {t:"Decide que hoje escreve o resumo inteiro, do começo ao fim.",r:5,a:-20,k:"no",f:"Depois de duas horas, há uma frase escrita e um cansaço enorme.",fb:"A meta era grande demais para um primeiro passo. Quanto mais a tarefa incomoda, mais tentador fica adiar."}
+]};
+var PP_D3={
+ n:{s:"Ontem o resumo quase não andou, e Lia está irritada consigo mesma. O que ela faz?",o:[
+  {t:"Promete compensar tudo hoje, com oito horas seguidas de trabalho.",r:5,a:-20,k:"no",f:"Às onze da manhã, o plano já tinha falhado.",fb:"A promessa nasceu da culpa. Quando não é cumprida, vira mais um motivo para se cobrar e para fugir da tarefa."},
+  {t:"Aceita que ontem não deu e recomeça por um trecho pequeno.",r:25,a:15,k:"ok",f:"Lia escreve o objetivo do trabalho em três frases.",fb:"Em um estudo de Wohl, Pychyl e Bennett (2010), com 119 calouros, quem se perdoou por ter adiado tendeu a adiar menos na prova seguinte. Foi um estudo pequeno, com uma só turma."},
+  {t:"Reorganiza as referências até se sentir pronta para escrever.",r:0,a:10,k:"neu",f:"As referências estão impecáveis. O texto, não.",fb:"Preparar-se também pode ser uma forma de adiar. A sensação de estar pronta nem sempre vem antes; muitas vezes, aparece depois do primeiro passo."}
+ ]},
+ a:{s:"Ontem o resumo andou. Hoje Lia relê o que escreveu e acha tudo fraco. O que ela faz?",o:[
+  {t:"Reescreve o primeiro parágrafo até ele ficar perfeito.",r:5,a:-15,k:"no",f:"O parágrafo teve nove versões. A nona se parece com a segunda.",fb:"A preocupação com falhas e com o julgamento dos outros aparece ligada a mais procrastinação; buscar padrões altos, a menos (Sirois, Molnar e Hirsch, 2017). São associações modestas, não prova de causa."},
+  {t:"Marca os trechos com “melhorar depois” e segue para a próxima parte.",r:25,a:10,k:"ok",f:"O resumo já tem começo, meio e três avisos em amarelo.",fb:"Ela não desistiu da qualidade, só separou duas tarefas: escrever primeiro, melhorar depois. É um conselho prático que combina com a ideia de diminuir o passo."},
+  {t:"Procura um curso de escrita científica antes de continuar.",r:0,a:15,k:"neu",f:"O curso parece excelente. Começa no mês que vem.",fb:"O curso pode ser ótimo, em outro momento. Hoje, ele serviu para trocar o que incomoda por algo que alivia."}
+ ]}
+};
+var PP_D4={s:"A manhã sumiu em uma reunião. Lia tem a tarde livre, mas sabe como as tardes escapam. Qual plano ela faz?",o:[
+ {t:"“Hoje à tarde, quando sobrar um tempo, eu escrevo.”",r:0,a:10,k:"neu",f:"Não sobrou.",fb:"É uma intenção sem hora nem lugar. Como nada no dia avisa que chegou o momento, fica fácil deixar para depois."},
+ {t:"“Se eu terminar o café, então abro o arquivo na biblioteca.”",r:25,a:5,k:"ok",f:"O café acabou às 14h20. Às 14h30, ela estava escrevendo.",fb:"É um plano “se, então”. Gollwitzer e Sheeran (2006) reuniram 94 testes desse tipo de plano e encontraram, em média, um efeito de médio a grande no alcance das metas."},
+ {t:"“Se eu não terminar hoje, é porque não sirvo para isso.”",r:5,a:-20,k:"no",f:"Lia escreve duas linhas e passa a tarde brigando com elas.",fb:"Tem “se” e tem “então”, mas não é um plano, é uma sentença. Um tropeço no dia vira prova contra a pessoa inteira."}
+]};
+var PP_D5={
+ a:{s:"Sexta-feira. O resumo está quase pronto, e Lia pensa: “Ainda não está bom o suficiente.” O que ela faz?",o:[
+  {t:"Revisa uma vez, com uma lista curta, e envia.",r:15,a:20,k:"ok",f:"Enviado às 16h. A dúvida continua lá, só que menor.",fb:"Ela definiu antes o que seria suficiente. A confiança nem sempre vem primeiro: às vezes, aparece depois do passo.",fim:"enviou"},
+  {t:"Passa o dia trocando palavras e envia no último minuto.",r:10,a:-20,k:"no",f:"Enviado às 23h58, quase igual à versão da manhã.",fb:"O resumo saiu, e isso conta. Mas o dia inteiro foi para o medo do julgamento, e não para melhorar o texto.",fim:"tarde"},
+  {t:"Decide deixar para o próximo congresso, com mais calma.",r:0,a:20,k:"neu",f:"O alívio é imediato. O arquivo volta para a gaveta.",fb:"Para Sirois e Pychyl (2013), boa parte do adiamento é uma tentativa de melhorar o humor no curto prazo. Às vezes, esperar é uma boa decisão; aqui, o texto estava quase pronto.",fim:"gaveta"}
+ ]},
+ n:{s:"Sexta-feira. Falta bastante para o resumo ficar pronto, e Lia está com vergonha de contar. O que ela faz?",o:[
+  {t:"Escreve à orientadora, mostra o que tem e combina o próximo passo.",r:15,a:15,k:"ok",f:"A resposta chega em uma hora: “Mande assim mesmo. Vemos juntas na segunda.”",fb:"Mostrar um trabalho incompleto expõe, e é isso que a faz hesitar. Pedir ajuda não prova incompetência. É um conselho prático: nem todo ambiente responde bem, e isso também importa.",fim:"ajuda"},
+  {t:"Vira a noite para terminar sozinha, sem contar a ninguém.",r:20,a:-25,k:"no",f:"O arquivo segue às 5h da manhã. Lia não lembra bem o que escreveu.",fb:"O prazo empurrou, mas o custo foi alto. E, sem contar a ninguém, ela continua achando que só ela passa por isso.",fim:"noite"},
+  {t:"Não responde às mensagens e espera o prazo passar.",r:0,a:15,k:"neu",f:"O celular fica em silêncio. O assunto, não.",fb:"Sumir alivia agora, mas a conversa fica mais difícil a cada dia. Acontece com muita gente, e ainda dá para retomar com uma mensagem curta.",fim:"sumiu"}
+ ]}
+};
+var PP_FIM={
+ enviou:["O resumo foi enviado.","Lia não esperou a dúvida acabar. Deu passos pequenos, e a dúvida foi junto."],
+ tarde:["O resumo foi enviado, no último minuto.","O trabalho saiu. Na próxima vez, combinar antes o que é “bom o suficiente” pode poupar um dia inteiro."],
+ gaveta:["O resumo ficou na gaveta.","Faltava pouco. Quase sempre, o passo que falta é menor do que parece."],
+ ajuda:["O resumo não ficou pronto, mas saiu do lugar.","Agora há um próximo passo e alguém para acompanhar."],
+ noite:["O resumo saiu, com muito desgaste.","Dá para chegar ao prazo assim, mas é caro repetir. Um passo no começo da semana teria tirado peso da sexta."],
+ sumiu:["O projeto continua parado.","Não é uma sentença. Uma mensagem curta e dez minutos de trabalho já mudam a segunda-feira."]
+};
+function jogarProjeto(area){
+  area.textContent="";
+  var res=0,ali=40,dia=1,ult=null,cam=[];
+  area.appendChild(el("p",null,"Lia está na pós-graduação e tem cinco dias para enviar um resumo a um congresso. A cada dia, escolha o que ela faz e observe os dois marcadores."));
+  function medidor(nome,cor){
+    var m=el("div","cv-med"),t=el("span"),b=el("div","cv-bar"),i=el("i");if(cor)i.style.background=cor;
+    b.setAttribute("role","progressbar");b.setAttribute("aria-valuemin","0");b.setAttribute("aria-valuemax","100");b.setAttribute("aria-label",nome);
+    b.appendChild(i);m.appendChild(t);m.appendChild(b);area.appendChild(m);
+    return function(v){i.style.width=v+"%";b.setAttribute("aria-valuenow",String(v));t.textContent=nome+": "+v+"%";};
+  }
+  var mR=medidor("Resumo pronto"),mA=medidor("Alívio de agora","var(--g2b)");
+  var caixa=el("div");caixa.setAttribute("aria-live","polite");area.appendChild(caixa);
+  function lim(v){return Math.max(0,Math.min(100,v));}
+  function pinta(){mR(res);mA(ali);}
+  function sn(v){return v>0?"+"+v:v<0?"\u2212"+(-v):"0";}
+  function cena(){return dia===1?PP_D1:dia===2?PP_D2:dia===3?PP_D3[ult.k==="ok"?"a":"n"]:dia===4?PP_D4:PP_D5[res>=60?"a":"n"];}
+  function mostra(){
+    caixa.textContent="";
+    caixa.appendChild(el("div","jg-prog","Dia "+dia+" de 5"));
+    if(ult&&ult.k==="neu"){ali=lim(ali-20);pinta();caixa.appendChild(el("p","dt-pts","O alívio de ontem passou (\u221220), e o resumo continua lá."));}
+    var c=cena();
+    caixa.appendChild(el("p","jg-sit",c.s));
+    var ops=el("div","jg-ops");ops.setAttribute("role","group");ops.setAttribute("aria-label","O que Lia faz");
+    embaralhar(c.o).forEach(function(o){
+      var b=el("button","jg-op",o.t);b.type="button";
+      b.onclick=function(){escolhe(o);};
+      ops.appendChild(b);
+    });
+    caixa.appendChild(ops);
+  }
+  function escolhe(o){
+    res=lim(res+o.r);ali=lim(ali+o.a);ult=o;cam.push(o);pinta();
+    caixa.textContent="";
+    caixa.appendChild(el("div","jg-prog","Dia "+dia+" de 5"));
+    var e=el("div","cv-b eu");e.style.maxWidth="100%";e.appendChild(el("small",null,"Sua escolha"));e.appendChild(document.createTextNode(o.t));caixa.appendChild(e);
+    caixa.appendChild(el("p",null,o.f));
+    caixa.appendChild(el("p","res "+o.k,(o.k==="ok"?"Ajudou":o.k==="no"?"Pesou mais":"Aliviou, mas adiou")+" · resumo "+sn(o.r)+", alívio "+sn(o.a)));
+    caixa.appendChild(el("div","cv-fb",o.fb));
+    var nx=el("button","jg-prox",dia<5?"Ir para o dia "+(dia+1):"Ver como terminou");nx.type="button";
+    nx.onclick=function(){dia++;if(dia<=5)mostra();else fim();var f=caixa.querySelector("button");if(f)f.focus({preventScroll:true});area.scrollIntoView({block:"start"});};
+    caixa.appendChild(nx);nx.focus({preventScroll:true});
+  }
+  function fim(){
+    caixa.textContent="";
+    var r=PP_FIM[ult.fim];
+    caixa.appendChild(el("div","jg-placar",r[0]));
+    caixa.appendChild(el("p",null,r[1]));
+    caixa.appendChild(el("p",null,"O caminho que você escolheu:"));
+    var ol=el("ol","dt-pistas");
+    cam.forEach(function(o){var li=el("li",null,o.t+" ");li.appendChild(el("span","dt-pts","(resumo "+sn(o.r)+", alívio "+sn(o.a)+")"));ol.appendChild(li);});
+    caixa.appendChild(ol);
+    caixa.appendChild(el("p",null,"O que costuma ajudar a começar:"));
+    var ul=el("ul","cv-lic");
+    ["Diminuir o passo até ele caber no dia.","Decidir antes quando e onde, com um plano “se, então”.","Perdoar o adiamento de ontem e recomeçar.","Anotar o que você fez, e não só o que faltou."].forEach(function(t){ul.appendChild(el("li",null,t));});
+    caixa.appendChild(ul);
+    caixa.appendChild(el("p","dt-pts","Os pontos são ilustrativos: ajudam a comparar escolhas, mas não medem ninguém."));
+    var p=el("p","dt-pts");rich(p,"Se adiar ou duvidar de si traz sofrimento por muito tempo, veja “Quando procurar ajuda”, na [Parte 1](#duvida-1).");caixa.appendChild(p);
+    var n=el("button","jg-prox","Jogar de novo");n.type="button";n.style.marginTop="12px";n.onclick=function(){jogarProjeto(area);};caixa.appendChild(n);
+  }
+  pinta();mostra();
+}
+JOGOS["jogo-projeto"]={"id":"jogo-projeto","titulo":"Jogo: o projeto parado","desc":"Baseado nos textos [Por que me sinto uma fraude?](#duvida-1) e [Por que adiamos o que mais importa?](#duvida-2). Ajude Lia a enviar um resumo em cinco dias e veja como cada escolha mexe com o trabalho e com o alívio do momento. Há mais de um final, com explicação de cada escolha.","fn":jogarProjeto};
+
 function jogoCard(g){
   var art=el("article","item texto jogo");art.id=g.id;
   art.appendChild(el("div","serie","Jogo"));
@@ -1886,7 +2104,7 @@ if(gcOn){try{
   gs.onload=function(){if(gcPend)gcContar(gcPend);};
   document.head.appendChild(gs);
 }catch(e){}}
-var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","jogo-conversa","jogo-detetive","tatuagem-1","tatuagem-2","parte-1","parte-2","grupo","ciencia","ronin","carreira","retorica-1","retorica-2","retorica-3","jogo-estrategia"];
+var ALVOS=["jogo","jogo-grupo","jogo-ciencia","jogo-tatuagem","jogo-conversa","jogo-detetive","jogo-projeto","tatuagem-1","tatuagem-2","parte-1","parte-2","duvida-1","duvida-2","grupo","ciencia","ronin","carreira","retorica-1","retorica-2","retorica-3","jogo-estrategia"];
 function show(tab,keep){
   var alvo="";if(ALVOS.indexOf(tab)>=0){alvo=tab;tab="textos";}
   if(TABS.indexOf(tab)<0)tab="para-todos";
